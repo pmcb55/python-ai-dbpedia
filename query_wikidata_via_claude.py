@@ -35,6 +35,21 @@ def generate_sparql_wikidata(question: str) -> str:
     """
     client = anthropic.Anthropic()
 
+    #
+    # On one test run, Claude created this SPARQL query for 'How old is...',
+    # which generates a float and not an integer!
+    #
+    # PREFIX wd: <http://www.wikidata.org/entity/> 
+    # PREFIX wdt: <http://www.wikidata.org/prop/direct/> 
+    # PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+    #
+    # SELECT ?answer WHERE { 
+    #   wd:Q37079 wdt:P569 ?birthDate . 
+    #   BIND(FLOOR((NOW() - ?birthDate) / 365.2425) AS ?answer) 
+    # }
+    #
+    # ANSWER: 63.0
+    #
     response = client.messages.create(
         model="claude-opus-4-6",
         max_tokens=1024,
