@@ -4,10 +4,15 @@ Answers English questions using SPARQL queries against Wikidata.
 
 ## Running
 
-To run, simply make sure the ANTHROPIC_API_KEY environment variable is set appropriately, and execute the Python code:
+To run, make sure the ANTHROPIC_API_KEY environment variable is set
+appropriately, install dependencies, and execute the Python code:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-api03-94cG...
+
+source venv/bin/activate
+pip install -r requirements.txt
+
 python3 query_wikidata_via_claude.py
 ```
 
@@ -31,15 +36,15 @@ source venv/bin/activate
 
 pip install anthropic
 
-### 4. Run your code normally
+### 4. Run the code normally
 
-python3 your_script.py
+python3 query_wikidata_via_claude.py
 
 ### 5. When done, deactivate (optional)
 
 deactivate
 
-Once activated, your terminal prompt shows (venv) and python3/pip automatically point to the venv versions.
+Once activated, your terminal prompt shows (venv) and python3/pip automatically point to the 'venv' versions.
 
 Sharing your project with others:
 
