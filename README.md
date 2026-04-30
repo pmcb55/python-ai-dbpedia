@@ -1,4 +1,4 @@
-# python-ai-dbpedia
+# python-ai-wikidata
 
 Answers English questions using SPARQL queries against Wikidata.
 
