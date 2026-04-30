@@ -145,7 +145,7 @@ def ask(question: str, endpoint: str = 'https://query.wikidata.org/sparql'):
     return answer
 
 if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
-    sys.exit("Error: ANTHROPIC_API_KEY must be set so that we can ask Claude to convert your question into a SPARQL query.\nRun: export ANTHROPIC_API_KEY=<your-key>")
+    sys.exit("Error: ANTHROPIC_API_KEY must be set so that we can ask Claude to convert your question into a SPARQL query.\nRun: export ANTHROPIC_API_KEY=<Your-API-Key>")
 
 if __name__ == '__main__':
     # Extension to allow us easily run any question directly from the command line.
